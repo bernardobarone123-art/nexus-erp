@@ -1,0 +1,15 @@
+# Nexus One — Etapa 1 (Fundação)
+
+## Rodando
+1. Crie um projeto no Supabase e um cliente OAuth no Google Cloud (redirect: `<SUPABASE_URL>/auth/v1/callback`); ative Google em Auth > Providers.
+2. Copie `.env.example` para `.env.local` e preencha (inclua `OWNER_EMAIL`).
+3. Aplique `supabase/migrations/*.sql` em ordem (SQL Editor ou `supabase db push`).
+4. Registre o dono: `OWNER_EMAIL=seu@gmail.com node scripts/seed-owner.mjs` e execute o SQL impresso.
+5. `npm install && npm run dev`.
+
+## Logomarca
+Coloque os arquivos oficiais em `public/brand/`: `logo-nexus-one.png`, `logo-compact.png` e substitua `icon-192.png`/`icon-512.png` (hoje provisórios).
+
+## Testes do banco
+`npm run test:db` (PostgreSQL local): venda, estoque, caixa, estorno, duplicidade, imutabilidade e RLS.
+
