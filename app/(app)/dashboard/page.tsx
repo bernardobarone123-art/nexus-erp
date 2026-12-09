@@ -2,6 +2,7 @@ import Link from "next/link";
 import { supabaseServer } from "@/lib/supabase/server";
 import { formatBRL } from "@/lib/money";
 import { PERIODS, resolvePeriod } from "@/lib/period";
+import { getGoals } from "@/lib/repo/admin";
 
 export const metadata = { title: "Painel" };
 export const dynamic = "force-dynamic";
@@ -31,6 +32,7 @@ export default async function Dashboard({ searchParams }: { searchParams: { peri
     sb.from("tasks").select("id", { count: "exact", head: true }).eq("status", "pendente").lt("due_at", new Date().toISOString()),
   ]);
 
+  const goals = await getGoals(sb);
   const revenue = sum(sales.data, "total");
   const cost = (items.data ?? []).reduce((a, r) => a + Number(r.quantity) * Number(r.unit_cost), 0);
   const profit = revenue - cost - sum(expenses.data, "amount");
@@ -78,6 +80,14 @@ export default async function Dashboard({ searchParams }: { searchParams: { peri
           </div>
         ))}
       </div>
+      {key === "mes" && (goals.faturamento > 0 || goals.lucro > 0 || goals.vendas > 0) && (
+        <div className="card space-y-3 p-4">
+          <p className="text-sm font-bold text-nexus-dark">Metas do mês</p>
+          {([["Faturamento", revenue, goals.faturamento, true], ["Lucro estimado", profit, goals.lucro, true], ["Vendas", sales.data?.length ?? 0, goals.vendas, false]] as const).map(([l, v, g, m]) => g > 0 && (
+            <div key={l}><div className="mb-1 flex justify-between text-xs text-ink-soft"><span>{l}</span><span>{m ? formatBRL(v) : v} / {m ? formatBRL(g) : g}</span></div>
+              <div className="h-2 rounded-full bg-surface-muted"><div className="h-2 rounded-full bg-nexus" style={{ width: `${Math.max(0, Math.min(100, (v / g) * 100))}%` }} /></div></div>
+          ))}
+        </div>)}
       <p className="text-xs text-ink-faint">Gráficos, metas e central de pendências entram nas etapas 2 a 6, junto com os módulos que os alimentam.</p>
     </div>
   );

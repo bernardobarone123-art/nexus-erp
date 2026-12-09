@@ -13,3 +13,7 @@ Coloque os arquivos oficiais em `public/brand/`: `logo-nexus-one.png`, `logo-com
 ## Testes do banco
 `npm run test:db` (PostgreSQL local): venda, estoque, caixa, estorno, duplicidade, imutabilidade e RLS.
 
+## Testes
+- `npm test`: unitários (validadores, CPF/CNPJ, dinheiro pt-BR, mapas, CEP, períodos).
+- `bash supabase/tests/api_up.sh && npm run test:api`: integração real dos cadastros contra PostgreSQL + PostgREST locais (mesma API do Supabase), incluindo RLS com usuário intruso e anônimo.
+- `npm run test:db`: regras transacionais de venda/estoque/caixa em SQL puro.
