@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Camada 1 de proteção (a camada 2 é a RLS no banco): só o OWNER_EMAIL com e-mail verificado entra.
-const PUBLIC = ["/login", "/acesso-negado", "/auth", "/catalogo", "/manifest.webmanifest", "/brand", "/icon"];
+const PUBLIC = ["/login", "/acesso-negado", "/auth", "/catalogo", "/manifest.webmanifest", "/brand", "/icon", "/api/health", "/offline.html"];
 
 export async function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;

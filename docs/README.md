@@ -1,4 +1,6 @@
-# Nexus One — Etapa 1 (Fundação)
+# Nexus One
+
+Publicação online: veja [DEPLOY.md](./DEPLOY.md). Abaixo, o uso em desenvolvimento local.
 
 ## Rodando
 1. Crie um projeto no Supabase e um cliente OAuth no Google Cloud (redirect: `<SUPABASE_URL>/auth/v1/callback`); ative Google em Auth > Providers.
