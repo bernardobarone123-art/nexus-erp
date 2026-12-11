@@ -7,6 +7,6 @@ function jwt(claims: object) {
   return `${h}.${p}.${createHmac("sha256", SECRET).update(`${h}.${p}`).digest("base64url")}`;
 }
 const mk = (claims: object) => { const t = jwt(claims); return createClient("http://localhost:3201", t, { global: { headers: { Authorization: `Bearer ${t}` } }, auth: { persistSession: false } }); };
-export const ownerDb = () => mk({ role: "authenticated", email: "dono@exemplo.com", email_verified: true });
-export const intruderDb = () => mk({ role: "authenticated", email: "intruso@gmail.com", email_verified: true });
+export const ownerDb = () => mk({ role: "authenticated", email: "dono@exemplo.com", user_metadata: { email_verified: true } });
+export const intruderDb = () => mk({ role: "authenticated", email: "intruso@gmail.com", user_metadata: { email_verified: true } });
 export const anonDb = () => mk({ role: "anon" });

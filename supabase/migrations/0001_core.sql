@@ -16,7 +16,10 @@ create unique index owner_profile_single on public.owner_profile ((true));
 
 create or replace function public.is_owner() returns boolean
 language sql stable security definer set search_path = public as $$
+  -- No Supabase, o Google entrega a confirmação do e-mail em user_metadata.email_verified
+  -- (aceitamos também o campo no topo do token, usado por outros provedores/testes).
   select coalesce(
+    (auth.jwt() -> 'user_metadata' ->> 'email_verified')::boolean,
     (auth.jwt() ->> 'email_verified')::boolean, false)
     and exists (
       select 1 from public.owner_profile o

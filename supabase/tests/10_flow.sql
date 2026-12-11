@@ -1,5 +1,5 @@
 \set ON_ERROR_STOP on
-set request.jwt.claims = '{"email":"dono@exemplo.com","email_verified":true}';
+set request.jwt.claims = '{"email":"dono@exemplo.com","user_metadata":{"email_verified":true}}';
 insert into owner_profile(email) values ('dono@exemplo.com');
 
 -- cliente, fornecedor, produto, serviço

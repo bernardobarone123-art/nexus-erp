@@ -6,7 +6,7 @@ insert into customers(name) values ('Cliente RLS');
 
 set role authenticated;
 -- Outro usuário Google (e-mail verificado, mas NÃO é o dono): não vê nada
-set request.jwt.claims = '{"email":"intruso@gmail.com","email_verified":true}';
+set request.jwt.claims = '{"email":"intruso@gmail.com","user_metadata":{"email_verified":true}}';
 do $$ declare n int; begin
   select count(*) into n from customers;
   if n <> 0 then raise exception 'FALHA: intruso enxergou % clientes', n; end if;
@@ -17,13 +17,21 @@ do $$ declare n int; begin
   raise notice 'OK intruso vê 0 clientes';
 end $$;
 -- E-mail do dono, mas NÃO verificado: bloqueado
-set request.jwt.claims = '{"email":"dono@exemplo.com","email_verified":false}';
+set request.jwt.claims = '{"email":"dono@exemplo.com","user_metadata":{"email_verified":false}}';
 do $$ declare n int; begin select count(*) into n from customers;
   if n <> 0 then raise exception 'FALHA: e-mail não verificado passou'; end if; raise notice 'OK e-mail não verificado bloqueado'; end $$;
 -- Dono verificado: acesso total
-set request.jwt.claims = '{"email":"DONO@exemplo.com","email_verified":true}';
+set request.jwt.claims = '{"email":"DONO@exemplo.com","user_metadata":{"email_verified":true}}';
 do $$ declare n int; begin select count(*) into n from customers;
   if n < 1 then raise exception 'FALHA: dono não enxerga dados'; end if; raise notice 'OK dono acessa (% clientes)', n; end $$;
+reset role;
+
+-- Anônimo não pode chamar funções internas (ex.: contador de numeração) pela API
+set role anon;
+do $$ begin
+  begin perform public.next_number('x','X'); raise exception 'FALHA: anon executou next_number';
+  exception when insufficient_privilege then raise notice 'OK anon sem execute nas funções internas'; end;
+end $$;
 reset role;
 
 -- Anônimo: só o catálogo público

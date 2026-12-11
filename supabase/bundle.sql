@@ -16,7 +16,10 @@ create unique index owner_profile_single on public.owner_profile ((true));
 
 create or replace function public.is_owner() returns boolean
 language sql stable security definer set search_path = public as $$
+  -- No Supabase, o Google entrega a confirmação do e-mail em user_metadata.email_verified
+  -- (aceitamos também o campo no topo do token, usado por outros provedores/testes).
   select coalesce(
+    (auth.jwt() -> 'user_metadata' ->> 'email_verified')::boolean,
     (auth.jwt() ->> 'email_verified')::boolean, false)
     and exists (
       select 1 from public.owner_profile o
@@ -825,3 +828,8 @@ insert into public.settings(key, value) values
  ('allow_negative_stock','false'),
  ('warranty_conditions','"Condições a definir pelo proprietário. Revisar conforme o Código de Defesa do Consumidor."'),
  ('cost_update_rule','"ultimo_custo"');
+-- NEXUS ONE · 0006 · Funções internas não ficam expostas a visitantes anônimos pela API
+revoke execute on all functions in schema public from public, anon;
+grant execute on all functions in schema public to authenticated;
+alter default privileges in schema public revoke execute on functions from public, anon;
+alter default privileges in schema public grant execute on functions to authenticated;
