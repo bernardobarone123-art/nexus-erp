@@ -1,5 +1,11 @@
 # Publicação do Nexus One (Vercel + Supabase)
 
+## Estado atual da publicação
+- Supabase: projeto `nexus-one` (região São Paulo), migrações 0001–0006 aplicadas, dono registrado.
+- Vercel: projeto `nexus-one` ligado ao repositório `bernardobarone123-art/nexus-erp` (branch `main`); cada push publica automaticamente.
+- Variáveis de produção já configuradas na Vercel: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `OWNER_EMAIL`.
+- Pendente: provedor Google no Supabase Auth (Client ID/Secret do Google Cloud) e URLs de redirecionamento.
+
 **Endereço de acesso:** a Vercel cria `https://<nome-do-projeto>.vercel.app` ao importar o repositório
 (ex.: `https://nexus-one.vercel.app`, se o nome estiver livre — a Vercel mostra o endereço final).
 Um domínio próprio (ex.: `app.seudominio.com.br`) pode ser ligado depois em Vercel › Settings › Domains.
