@@ -12,7 +12,7 @@ export function Logo({ compact = false, className = "" }: { compact?: boolean; c
   const file = compact ? "logo-compact.png" : "logo-nexus-one.png";
   if (exists(file)) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={`/brand/${file}`} alt="Nexus One" className={className || (compact ? "h-9 w-9" : "h-10 w-auto")} />;
+    return <img src={`/brand/${file}`} alt="Nexus One" className={className || (compact ? "h-9 w-9 rounded-lg" : "h-12 w-auto rounded-xl")} />;
   }
   return (
     <div className={`flex items-center gap-2 ${className}`} title="Marcador provisório: aguardando a logomarca oficial">

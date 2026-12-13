@@ -12,7 +12,7 @@ export default function Login({ searchParams }: { searchParams: { erro?: string 
   return (
     <main className="grid min-h-dvh place-items-center bg-gradient-to-b from-nexus-mist to-white px-5">
       <div className="card w-full max-w-sm p-8 text-center">
-        <div className="mb-6 flex justify-center"><Logo /></div>
+        <div className="mb-6 flex justify-center"><Logo className="h-20 w-auto rounded-2xl shadow-card" /></div>
         <h1 className="font-display text-xl font-bold text-nexus-dark">Bem-vindo ao Nexus One</h1>
         <p className="mt-1 text-sm text-ink-soft">Entre com a conta Google do proprietário.</p>
         {erro && <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-alert">{erro}</p>}
