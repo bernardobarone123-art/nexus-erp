@@ -51,6 +51,12 @@ Ordem recomendada (cerca de 30 minutos). Nada abaixo exige instalar programas.
 - **iPhone (Safari):** botão Compartilhar › *Adicionar à Tela de Início*.
 O ícone atual é provisório até a logomarca oficial ser colocada em `public/brand/`.
 
+## Atenção: projetos gratuitos do Supabase pausam por inatividade
+No plano gratuito, o Supabase **pausa o projeto após cerca de 7 dias sem uso** e o endereço do banco deixa de existir (erro `DNS_PROBE_FINISHED_NXDOMAIN` ou "fetch failed" no `/api/health`).
+- Mitigação aplicada: um agendamento diário da Vercel (`vercel.json › crons`) consulta `/api/health`, o que conta como atividade. Não é garantia contra pausas.
+- Para uso real da empresa, o recomendado é o plano **Pro** do Supabase (também traz backups diários).
+- Para reativar: Supabase › projeto › **Restore project**, ou peça ao Claude.
+
 ## Segurança
 - A chave *anon* é pública por desenho; quem protege os dados é a RLS (somente o dono, e-mail verificado) — testada em `supabase/tests`.
 - Nunca coloque a `service_role` em variável `NEXT_PUBLIC_*`. Ela só será necessária nas etapas de Drive/backup, apenas no servidor.
